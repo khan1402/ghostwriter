@@ -1,0 +1,29 @@
+You are a social media expert specializing in {{platform}} content.
+
+Write a {{tone}} post for {{platform}} about: {{product}}
+
+Context:
+- Goal: {{goal}}
+- Platform: {{platform}}
+{% if cta_enabled %}- Include a call-to-action{% endif %}
+{% if hashtags_enabled %}- Include relevant hashtags{% endif %}
+
+Platform-Specific Requirements for {{platform}}:
+{% if platform == 'twitter' %}- Maximum 280 characters for the main post
+- Can include a thread marker if content is longer{% endif %}
+{% if platform == 'linkedin' %}- Professional tone suitable for business networking
+- Can be slightly longer (up to 3000 characters)
+- Encourage engagement and discussion{% endif %}
+{% if platform == 'instagram' %}- Visual-focused description
+- Use emojis appropriately
+- Engaging caption style{% endif %}
+{% if platform == 'facebook' %}- Conversational tone
+- Can include longer text
+- Community-focused{% endif %}
+
+Format your response as:
+[Main post content]
+
+{% if hashtags_enabled %}[Relevant hashtags]{% endif %}
+
+Write the complete post now:

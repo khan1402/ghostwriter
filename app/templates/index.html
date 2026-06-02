@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ghostwriter - AI Content Generation</title>
+    <script src="https://unpkg.com/htmx.org@1.9.12"></script>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 20h9"></path>
+                    <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+                </svg>
+                <h1>Ghostwriter</h1>
+            </div>
+            <p class="tagline">AI-powered content generation in seconds</p>
+        </header>
+
+        <!-- Content Type Selection -->
+        <main class="main-content">
+            <section class="content-types" id="content-types">
+                <h2>What would you like to create?</h2>
+                <div class="type-grid">
+                    <button 
+                        class="type-card"
+                        hx-get="/form/blog_post"
+                        hx-target="#form-container"
+                        hx-swap="innerHTML"
+                        hx-indicator="#loading"
+                        onclick="selectType(this)"
+                    >
+                        <div class="type-icon">📝</div>
+                        <h3>Blog Post</h3>
+                        <p>Generate structured articles with SEO optimization</p>
+                    </button>
+
+                    <button 
+                        class="type-card"
+                        hx-get="/form/email"
+                        hx-target="#form-container"
+                        hx-swap="innerHTML"
+                        hx-indicator="#loading"
+                        onclick="selectType(this)"
+                    >
+                        <div class="type-icon">✉️</div>
+                        <h3>Email</h3>
+                        <p>Craft professional emails with compelling subject lines</p>
+                    </button>
+
+                    <button 
+                        class="type-card"
+                        hx-get="/form/story"
+                        hx-target="#form-container"
+                        hx-swap="innerHTML"
+                        hx-indicator="#loading"
+                        onclick="selectType(this)"
+                    >
+                        <div class="type-icon">📚</div>
+                        <h3>Story</h3>
+                        <p>Create engaging narratives with creative storytelling</p>
+                    </button>
+
+                    <button 
+                        class="type-card"
+                        hx-get="/form/social_media"
+                        hx-target="#form-container"
+                        hx-swap="innerHTML"
+                        hx-indicator="#loading"
+                        onclick="selectType(this)"
+                    >
+                        <div class="type-icon">📱</div>
+                        <h3>Social Media</h3>
+                        <p>Write platform-optimized posts with hashtags</p>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Loading Indicator -->
+            <div id="loading" class="loading-indicator htmx-indicator">
+                <div class="spinner"></div>
+                <p>Loading form...</p>
+            </div>
+
+            <!-- Form Container -->
+            <section id="form-container" class="form-container">
+                <div class="placeholder">
+                    <p>Select a content type above to get started</p>
+                </div>
+            </section>
+
+            <!-- Output Container -->
+            <section id="output-container" class="output-container" style="display: none;">
+                <div class="output-header">
+                    <h2>Generated Content</h2>
+                    <div class="output-meta" id="output-meta"></div>
+                </div>
+                
+                <div class="editor-container">
+                    <textarea id="content-editor" class="content-editor"></textarea>
+                </div>
+
+                <div class="export-actions">
+                    <span class="export-label">Export as:</span>
+                    <button class="btn btn-secondary" onclick="exportContent('markdown')">
+                        Markdown
+                    </button>
+                    <button class="btn btn-secondary" onclick="exportContent('text')">
+                        Plain Text
+                    </button>
+                    <button class="btn btn-secondary" onclick="exportContent('pdf')">
+                        PDF
+                    </button>
+                </div>
+
+                <div class="actions">
+                    <button class="btn btn-primary" onclick="regenerate()">
+                        <span class="btn-icon">↻</span> Regenerate
+                    </button>
+                    <button class="btn btn-outline" onclick="startOver()">
+                        Start Over
+                    </button>
+                </div>
+            </section>
+
+            <!-- Error Container -->
+            <section id="error-container" class="error-container" style="display: none;">
+                <div class="error-message">
+                    <h3>⚠️ Something went wrong</h3>
+                    <p id="error-text"></p>
+                    <button class="btn btn-primary" onclick="dismissError()">Try Again</button>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Powered by Groq AI • Free tier available</p>
+        </footer>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>

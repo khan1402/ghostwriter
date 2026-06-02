@@ -1,0 +1,106 @@
+<div class="form-wrapper">
+    <h2>Write a Story</h2>
+    <p class="form-description">Create engaging narratives with creative storytelling.</p>
+    
+    <form 
+        id="content-form"
+        hx-post="/generate/story"
+        hx-target="#output-container"
+        hx-swap="none"
+        hx-indicator="#generating"
+        onsubmit="showGenerating()"
+    >
+        <div class="form-row">
+            <div class="form-group">
+                <label for="genre">Genre <span class="required">*</span></label>
+                <input 
+                    type="text" 
+                    id="genre" 
+                    name="genre" 
+                    placeholder="e.g., Sci-Fi, Romance, Mystery"
+                    required
+                    minlength="3"
+                    maxlength="50"
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="length">Story Length</label>
+                <select id="length" name="length">
+                    <option value="short">Short (~500 words)</option>
+                    <option value="medium" selected>Medium (~1000 words)</option>
+                    <option value="long">Long (~2000 words)</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="characters">Characters <span class="required">*</span></label>
+            <input 
+                type="text" 
+                id="characters" 
+                name="characters" 
+                placeholder="e.g., A brave astronaut, A curious child, A mysterious stranger"
+                required
+                minlength="5"
+                maxlength="300"
+            >
+        </div>
+
+        <div class="form-group">
+            <label for="setting">Setting <span class="required">*</span></label>
+            <input 
+                type="text" 
+                id="setting" 
+                name="setting" 
+                placeholder="e.g., A distant galaxy, Victorian London, A small coastal town"
+                required
+                minlength="5"
+                maxlength="200"
+            >
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label for="style">Writing Style</label>
+                <select id="style" name="style">
+                    <option value="descriptive" selected>Descriptive</option>
+                    <option value="dialogue-heavy">Dialogue-Heavy</option>
+                    <option value="action-packed">Action-Packed</option>
+                    <option value="reflective">Reflective</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="mood">Mood</label>
+                <select id="mood" name="mood">
+                    <option value="mysterious" selected>Mysterious</option>
+                    <option value="happy">Happy</option>
+                    <option value="sad">Sad</option>
+                    <option value="thrilling">Thrilling</option>
+                    <option value="romantic">Romantic</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="target_audience">Target Audience</label>
+            <select id="target_audience" name="target_audience">
+                <option value="adult" selected>Adult</option>
+                <option value="young_adult">Young Adult</option>
+                <option value="children">Children</option>
+                <option value="all_ages">All Ages</option>
+            </select>
+        </div>
+
+        <div class="form-actions">
+            <button type="button" class="btn btn-outline" onclick="goBack()">← Back</button>
+            <button type="submit" class="btn btn-primary">
+                <span id="generating" class="htmx-indicator">
+                    <span class="spinner-small"></span> Generating...
+                </span>
+                <span class="btn-text">Generate Story</span>
+            </button>
+        </div>
+    </form>
+</div>

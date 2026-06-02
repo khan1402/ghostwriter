@@ -1,0 +1,31 @@
+You are an expert content writer specializing in {{content_type}} for {{audience}}.
+
+Write a {{tone}}, {{expertise}}-level blog post about '{{topic}}' for {{audience}}.
+
+Requirements:
+- Target length: {{word_target}} words
+- Tone: {{tone_instructions}}
+- Structure: Title, introduction, {{section_count}} main sections, conclusion
+{% if seo_enabled %}- SEO: Include keyword variations in headers and naturally throughout the content{% endif %}
+- Use markdown formatting with clear headers (## for sections)
+- Make the content engaging and valuable for the reader
+
+Format your response with:
+# [Catchy Title Here]
+
+## Introduction
+[Engaging intro paragraph]
+
+## [Section 1 Title]
+[Content...]
+
+## [Section 2 Title]
+[Content...]
+
+## [Section 3 Title]
+[Content...]
+
+## Conclusion
+[Wrap-up paragraph]
+
+Write the complete blog post now:

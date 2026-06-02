@@ -1,0 +1,90 @@
+<div class="form-wrapper">
+    <h2>Create Social Media Content</h2>
+    <p class="form-description">Write platform-optimized posts with hashtags.</p>
+    
+    <form 
+        id="content-form"
+        hx-post="/generate/social-media"
+        hx-target="#output-container"
+        hx-swap="none"
+        hx-indicator="#generating"
+        onsubmit="showGenerating()"
+    >
+        <div class="form-group">
+            <label for="product_service">Product/Service <span class="required">*</span></label>
+            <input 
+                type="text" 
+                id="product_service" 
+                name="product_service" 
+                placeholder="e.g., Our new productivity app, Upcoming webinar, Summer sale"
+                required
+                minlength="5"
+                maxlength="200"
+            >
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label for="platform">Platform <span class="required">*</span></label>
+                <select id="platform" name="platform" required>
+                    <option value="twitter">Twitter/X</option>
+                    <option value="linkedin" selected>LinkedIn</option>
+                    <option value="instagram">Instagram</option>
+                    <option value="facebook">Facebook</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="tone">Tone <span class="required">*</span></label>
+                <select id="tone" name="tone" required>
+                    <option value="professional" selected>Professional</option>
+                    <option value="casual">Casual</option>
+                    <option value="witty">Witty</option>
+                    <option value="inspirational">Inspirational</option>
+                    <option value="promotional">Promotional</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="goal">Goal <span class="required">*</span></label>
+            <input 
+                type="text" 
+                id="goal" 
+                name="goal" 
+                placeholder="e.g., Drive signups, Increase engagement, Announce launch"
+                required
+                minlength="5"
+                maxlength="200"
+            >
+        </div>
+
+        <div class="form-row checkbox-row">
+            <div class="form-group checkbox-group">
+                <label class="checkbox-label">
+                    <input type="checkbox" name="include_cta" value="true">
+                    <span class="checkmark"></span>
+                    Include call-to-action
+                </label>
+            </div>
+
+            <div class="form-group checkbox-group">
+                <label class="checkbox-label">
+                    <input type="checkbox" name="include_hashtags" value="true" checked>
+                    <span class="checkmark"></span>
+                    Include hashtags
+                </label>
+            </div>
+        </div>
+
+        <div class="form-actions">
+            <button type="button" class="btn btn-outline" onclick="goBack()">← Back</button>
+            <button type="submit" class="btn btn-primary">
+                <span id="generating" class="htmx-indicator">
+                    <span class="spinner-small"></span> Generating...
+                </span>
+                <span class="btn-text">Generate Post</span>
+            </button>
+        </div>
+    </form>
+</div>
